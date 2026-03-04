@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uzbekistan Weather</title>
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .weather-container {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    p {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+
+    .temp {
+      font-size: 48px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .icon {
+      width: 100px;
+      height: 100px;
+    }
+
+    .loading {
+      font-size: 20px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="weather-container">
+    <h1>Uzbekistan Weather</h1>
+    <p id="city">Tashkent</p>
+    <img id="icon" class="icon" src="" alt="Weather Icon">
+    <div class="temp" id="temp">--°C</div>
+    <p id="description">Loading...</p>
+    <p id="humidity"></p>
+    <p id="wind"></p>
+  </div>
+
+  <script>
+    // Replace 'YOUR_API_KEY' with your OpenWeatherMap API key
+    const apiKey = 'YOUR_API_KEY';
+    const city = 'Tashkent,UZ';
+    const apiUrl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+    const tempEl = document.getElementById('temp');
+    const descEl = document.getElementById('description');
+    const humidityEl = document.getElementById('humidity');
+    const windEl = document.getElementById('wind');
+    const iconEl = document.getElementById('icon');
+
+    async function getWeather() {
+      try {
+        const response = await fetch(apiUrl);
+        if(!response.ok) throw new Error('Weather data not available');
+        const data = await response.json();
+
+        tempEl.textContent = `${Math.round(data.main.temp)}°C`;
+        descEl.textContent = data.weather[0].description.toUpperCase();
+        humidityEl.textContent = `Humidity: ${data.main.humidity}%`;
+        windEl.textContent = `Wind: ${data.wind.speed} m/s`;
+        iconEl.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+        iconEl.alt = data.weather[0].description;
+      } catch (error) {
+        descEl.textContent = 'Unable to load weather data';
+        console.error(error);
+      }
+    }
+
+    getWeather();
+  </script>
+
+</body>
+</html>
